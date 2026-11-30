@@ -1,13 +1,13 @@
 # Managed-file hashes written by sync-shared.sh — do not edit.
 # Drift = a file here no longer matches its recorded hash.
-# Last synced: 2026-11-18 00:50 MST
-e1fad792a169d0789d2b166a7d14cbab22a6adfbece64adb4b17f9b330951a68  .claude/skills/wrap-up/guides/WRAP_UP_GUIDE.md
-c0e61ad160d419f0190134863f84a1cbbe655886d2ab828f1d4f508986a2a0ad  .claude/skills/wrap-up/SKILL.md
+# Last synced: 2026-11-30 13:25 MST
+a8889159a8ef27fd0547b35d85b77fa58fc1301e1dd69fe7841c32e766046503  .claude/skills/wrap-up/guides/WRAP_UP_GUIDE.md
+cf32777c6cd5177fa5a68d03f5a312e139acd28ae3ee7b739dee69f1925f1aa3  .claude/skills/wrap-up/SKILL.md
 ab6dafc437cf44a3879f84fb94eaa4b6ffc3fc758cd82bcec668942e92be5f09  .claude/skills/next-step/SKILL.md
-0bfb8a5f4ee028b476c6b129c3e44d9b9a3ffb566ef1b9c163185cb0639e1f6e  .claude/commands/init-project.md
-dfe9f56fae27703df6336b466ec5f03f62cd990fb50090fb3d4fee88979f0ed5  .claude/commands/resume.md
-9a50013b99d1b34cea0522c0c9250c8891213f736f3e113723f4d9850efba4e8  .claude/commands/ship.md
-02276cc4cea91d12acfd66086ddae81a7019120ccfe74c327b1cdf5ee91d360e  .claude/commands/bug.md
+e24e8697c0b001162e2cbbea7496dcdcf89b79c890420d917610936d158df2d2  .claude/commands/init-project.md
+b9f86b1702ba300f64f9c546d8e9bfa90c6a2dbe5a91ada983f07ce14a6cda09  .claude/commands/resume.md
+68ece132529b52623aa91adf4808db5f55a647a99df94a8ed55828cb31fe04d6  .claude/commands/commit-push.md
+aa60697667b136505d1907f759a67e56fa20f4b29a0994decc4ee25e76d85cb6  .claude/commands/bug.md
 549cfd3ed51c6d9dfd3f45547d832cc4e7fa378ba41d1a0c6fef74c9ab5e2415  .claude/commands/file-bug.md
 8e54eeb1d92aa26a379a841cdab39f796200e57e6e0993fa5c43d3b9e97eb4f0  .claude/commands/build-timer-note.md
 3bc9e45011090a4479820f41b74dfaf482c5b4ed01cc30ff11a2d033088e3a6b  .claude/guides/doc-style-reference.md

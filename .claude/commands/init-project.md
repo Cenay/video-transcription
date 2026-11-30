@@ -76,7 +76,7 @@ Plus one companion file — the overflow for closed next-steps, so `NEXT_STEPS.m
 |------|---------|
 | `<DOCS>/history/NEXT_STEPS-archive.md` | Where done/abandoned/superseded next-step items go; append-only, grows freely |
 
-These are the **standard doc set**. They have a **single writer**, who maintains them via `/checkpoint`; `/wrap-up` and `/ship` commit code and deliberately do not write them. If a project already uses a variant name (`TODO.md`, `todos/`), **use what's there — do not create a second one.**
+These are the **standard doc set**. They have a **single writer**, who maintains them via `/checkpoint`; `/wrap-up` and `/commit-push` commit code and deliberately do not write them. If a project already uses a variant name (`TODO.md`, `todos/`), **use what's there — do not create a second one.**
 
 **Timestamp convention:** every `{TODAY'S DATE + TIME}` below is `YYYY-MM-DD HH:MM TZ` — 24-hour time plus a timezone abbreviation (e.g. `2026-07-14 19:46 MST`, `2026-07-15 07:46 PKT`). Always stamp the **time and timezone**, not just the date — with two developers committing on the same day from different zones (Arizona MST, Pakistan PKT), the date alone can't order or attribute updates, and a bare time can't be compared across zones.
 
@@ -428,12 +428,12 @@ Show a tree-style summary of what was created:
 
 **Note which files were created vs skipped (already existed).** Safe to run on an existing project: nothing is ever overwritten. If a doc already exists under a variant name, say so rather than creating a duplicate alongside it.
 
-These five docs + the root README are the **standard doc set**. The per-file contract — what each one must contain and what "reconciled" means for it — lives in the `doc-reconcile` skill under *"The standard doc set"*. This command scaffolds that set; the project's single doc writer maintains it. `/wrap-up` and `/ship` deliberately do
+These five docs + the root README are the **standard doc set**. The per-file contract — what each one must contain and what "reconciled" means for it — lives in the `doc-reconcile` skill under *"The standard doc set"*. This command scaffolds that set; the project's single doc writer maintains it. `/wrap-up` and `/commit-push` deliberately do
 **not** write these files.
 
 Remind the user of these companion commands:
 - `/resume` — Pick up where you left off next session
-- `/ship` — Commit and push the current branch
+- `/commit-push` — Commit and push the current branch
 - `/wrap-up` — Same, with the diff summarized back to you first
 - `/bug` or `/file-bug` — File a defect into the ledger, or as a GitHub Issue
 

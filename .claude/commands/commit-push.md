@@ -1,5 +1,5 @@
 ---
-name: ship
+name: commit-push
 description: Commit the relevant changes and push to the present branch. Generates a conventional commit message from the diff, with session-traceability trailers. Does not write documentation.
 ---
 

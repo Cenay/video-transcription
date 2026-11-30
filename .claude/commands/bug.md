@@ -85,7 +85,7 @@ Why the code is wrong.
 
 ## Step 5 — Report, don't commit
 
-Show the entry you added and its ID. **Do not commit or push** — that's the user's call (`/ship` or `/wrap-up` when ready). If the same defect warrants a note in a component/class doc, mention it, but only add it if asked.
+Show the entry you added and its ID. **Do not commit or push** — that's the user's call (`/commit-push` or `/wrap-up` when ready). If the same defect warrants a note in a component/class doc, mention it, but only add it if asked.
 
 If you were inferring consequence rather than observing it, say which in the text ("this *would* throw when…" vs "this throws"). A confidently-worded wrong bug report costs more than the bug it describes.
 

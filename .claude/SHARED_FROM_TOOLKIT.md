@@ -11,12 +11,12 @@ Issue Form.
 `/checkpoint` and the `doc-reconcile` skill are deliberately NOT here (retired
 2026-07-29). Under the single-writer doc model, `docs/DECISIONS.md`,
 `CURRENT_STATUS.md`, `NEXT_STEPS.md`, `TODOS.md` and `LESSONS_LEARNED.md` have exactly
-one writer; those two tools belong to that writer. Use `/ship` or `/wrap-up` to commit,
+one writer; those two tools belong to that writer. Use `/commit-push` or `/wrap-up` to commit,
 and record decisions in your PR body instead — they are harvested from there.
 
 **Edit them in the toolkit, not here.** A local edit here is not merged back: the next sync
 detects it, refuses to overwrite it, and asks for it to be back-ported. That protects the
 work, but it also stalls the sync — so make the change in the toolkit in the first place.
 
-Managed items: skills = wrap-up next-step; commands = init-project resume ship bug file-bug build-timer-note; guides = doc-style-reference.md bug-report-style.md; scripts = link-doc-refs.py reflow-md.py stamp-doc.py ledger_contract.py write-entry.py ledger-lint.py timer-commits.py check-append-only.py check-ledger-lint.py sweep-archive.py check-status-doc-updated.sh doc_root.py; github = bug_report.yml config.yml.
-Last synced: 2026-11-18 00:50 MST
+Managed items: skills = wrap-up next-step; commands = init-project resume commit-push bug file-bug build-timer-note; guides = doc-style-reference.md bug-report-style.md; scripts = link-doc-refs.py reflow-md.py stamp-doc.py ledger_contract.py write-entry.py ledger-lint.py timer-commits.py check-append-only.py check-ledger-lint.py sweep-archive.py check-status-doc-updated.sh doc_root.py; github = bug_report.yml config.yml.
+Last synced: 2026-11-30 13:25 MST

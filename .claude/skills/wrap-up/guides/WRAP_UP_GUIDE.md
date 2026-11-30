@@ -59,18 +59,18 @@ Use wrap-up when:
 **Never use for:**
 
 - Writing or reconciling the project docs — it deliberately won't. Put it in the PR body.
-- A minimal, terse commit → `/ship` does the same job with a shorter report.
+- A minimal, terse commit → `/commit-push` does the same job with a shorter report.
 
-## How It Differs From `/ship`
+## How It Differs From `/commit-push`
 
 | Tool | Summarizes diff | Writes docs | Commits | Pushes | Report |
 |------|:---:|:---:|:---:|:---:|---|
-| `/ship` | — | — | ✓ | ✓ | terse |
+| `/commit-push` | — | — | ✓ | ✓ | terse |
 | **wrap-up** | ✓ | — | ✓ | ✓ | fuller |
 
 They are near-synonyms now, and that is intentional — it is what makes reaching for
 either one from muscle memory safe. Pick wrap-up when you want the diff narrated back;
-pick `/ship` when you already know what you changed.
+pick `/commit-push` when you already know what you changed.
 
 ## Example Conversations
 

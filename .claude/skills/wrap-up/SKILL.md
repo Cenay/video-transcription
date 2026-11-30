@@ -1,12 +1,12 @@
 ---
 name: wrap-up
-description: "End-of-task shipping routine — survey the diff, then commit and push to origin with session-traceability trailers and a richer report than /ship. Does not write or reconcile documentation. Use when finishing a unit of work. Triggers: 'wrap up', 'wrap this up', 'commit now', 'finish and ship', 'commit and push'."
+description: "End-of-task shipping routine — survey the diff, then commit and push to origin with session-traceability trailers and a richer report than /commit-push. Does not write or reconcile documentation. Use when finishing a unit of work. Triggers: 'wrap up', 'wrap this up', 'commit now', 'finish and ship', 'commit and push'."
 ---
 
 # Wrap Up
 
 Closes out a unit of work: survey what actually changed, then commit and push with
-a fuller account of it than `/ship` gives.
+a fuller account of it than `/commit-push` gives.
 
 **This skill does not touch documentation.** It reads the repo, commits, and pushes.
 
@@ -22,7 +22,7 @@ permission again. Survey, commit, push, then report.
 - Writing or reconciling project documentation — this skill deliberately does not do
   that. The standard doc set has a **single writer**; if that is not you, record what
   you decided in your **PR body**, where it gets harvested from.
-- A minimal, fastest-possible commit → `/ship` (same result, terser report)
+- A minimal, fastest-possible commit → `/commit-push` (same result, terser report)
 
 ## Why there is no doc step
 
