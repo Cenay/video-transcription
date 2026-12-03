@@ -1,6 +1,13 @@
 # Bug Report Style Guide
 
-_Last updated 2026-07-17 12:09 MST by an AI session · transcript: `4088ac65-e4b4-4ce7-a94b-8bae61562311`_
+_Last updated 2026-12-03 12:59 MST by an AI session · transcript: `eb2d590c-e6ee-4e23-a361-c4b1af6ce343` — Status: a fixed bug moves to docs/history/BUG-REPORT-archive.md once its GitHub issue is closed (DEC-084); IDs: check the archive before choosing the next counter_
+
+<details>
+<summary>📜 <strong>Stamp history</strong> — the 1 previous update (older ones: <code>../docs/history/bug-report-style-stamp-history.md</code>)</summary>
+
+- _Prior: 2026-07-17 12:09 MST by an AI session · transcript: `4088ac65-e4b4-4ce7-a94b-8bae61562311`_
+
+</details>
 
 This guide defines the format for entries in a project's bug ledger (by default `docs/BUG-REPORT.md`, or `.cloaked/docs/BUG-REPORT.md` where the project uses the `.cloaked/` convention). Every bug logged by an AI session — or by a human — uses this shape, so that any developer can find, verify, and act on a reported issue without talking to whoever filed it.
 
@@ -91,13 +98,15 @@ Why the code is wrong. Quote the offending line(s) with a `// line N` comment.
 
 ### ID — `BUG-YYYY-MM-DD-NNN`
 
-Date the bug was **found**, plus a zero-padded counter that restarts each day. `BUG-2026-07-14-001`, `-002`, and so on. IDs are permanent: never renumber, never reuse an ID after a bug is closed.
+Date the bug was **found**, plus a zero-padded counter that restarts each day. `BUG-2026-07-14-001`, `-002`, and so on. IDs are permanent: never renumber, never reuse an ID after a bug is closed. A closed bug may have moved to `docs/history/BUG-REPORT-archive.md` (see *Status* below), so check that file as well as the ledger before choosing the next counter.
 
 ### Status
 
 One of: **Open** · **Fixed** · **Won't Fix** · **Cannot Reproduce**.
 
-When a bug is fixed, do **not** delete the entry. Change the status to `Fixed`, and add a `**Resolution:**` line naming the commit SHA. The ledger is a history, not a to-do list.
+When a bug is fixed, change the status to `Fixed`, and add a `**Resolution:**` line naming the commit SHA. Never delete an entry by hand.
+
+**The ledger is the list of bugs still to work, so it shrinks as bugs are finished** (toolkit DEC-084, ruled 2026-12-03 by Cenay: *"these ledgers that I'm using to direct work should diminish as we finish work"*). Once an entry is marked `Fixed` **and** its GitHub issue is closed, `sweep-bugs.py sweep` moves it **word for word** to `docs/history/BUG-REPORT-archive.md`, newest first. Run it with `--dry-run` first; `sweep-bugs.py check` confirms the archive runs newest first and shares no ID with the ledger. The archive is a history file, so it may grow without limit and never loses an entry; the GitHub issue stays the record of the discussion.
 
 ### Severity
 

@@ -158,8 +158,12 @@ Notes:
      if we roll back. -->
 
 Add the same bug to `docs/BUG-REPORT.md` following the style guide: **newest at the top**,
-immediately under the intro — never append to the bottom, never delete a closed entry.
-Use the ledger's own ID here — `BUG-YYYY-MM-DD-NNN` for the Confirmed lane,
+immediately under the intro — never append to the bottom, and never delete an entry by hand.
+A finished entry leaves the ledger only through `sweep-bugs.py`, once it is marked Fixed and
+its GitHub issue is closed: it moves word for word to `docs/history/BUG-REPORT-archive.md`
+(toolkit DEC-084, 2026-12-03). **So before picking the day's next `NNN`, grep both files** —
+`docs/BUG-REPORT.md` and `docs/history/BUG-REPORT-archive.md` — because an ID in the archive is
+taken too, and it is no longer in the ledger to be seen. Use the ledger's own ID here — `BUG-YYYY-MM-DD-NNN` for the Confirmed lane,
 `SUSP-YYYY-MM-DD-NNN` in the Suspected section for the Suspected lane (the ledger keeps
 its own IDs and its own two-lane split, matching `/bug`). Add a pointer to the GitHub
 issue:

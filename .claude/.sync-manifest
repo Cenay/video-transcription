@@ -1,6 +1,6 @@
 # Managed-file hashes written by sync-shared.sh — do not edit.
 # Drift = a file here no longer matches its recorded hash.
-# Last synced: 2026-11-30 13:25 MST
+# Last synced: 2026-12-03 13:06 MST
 a8889159a8ef27fd0547b35d85b77fa58fc1301e1dd69fe7841c32e766046503  .claude/skills/wrap-up/guides/WRAP_UP_GUIDE.md
 cf32777c6cd5177fa5a68d03f5a312e139acd28ae3ee7b739dee69f1925f1aa3  .claude/skills/wrap-up/SKILL.md
 ab6dafc437cf44a3879f84fb94eaa4b6ffc3fc758cd82bcec668942e92be5f09  .claude/skills/next-step/SKILL.md
@@ -8,10 +8,10 @@ e24e8697c0b001162e2cbbea7496dcdcf89b79c890420d917610936d158df2d2  .claude/comman
 b9f86b1702ba300f64f9c546d8e9bfa90c6a2dbe5a91ada983f07ce14a6cda09  .claude/commands/resume.md
 68ece132529b52623aa91adf4808db5f55a647a99df94a8ed55828cb31fe04d6  .claude/commands/commit-push.md
 aa60697667b136505d1907f759a67e56fa20f4b29a0994decc4ee25e76d85cb6  .claude/commands/bug.md
-549cfd3ed51c6d9dfd3f45547d832cc4e7fa378ba41d1a0c6fef74c9ab5e2415  .claude/commands/file-bug.md
+90f2059a786faabe80f8fc06d4811809dbc6cf552ca83611314e80c350fa4b4c  .claude/commands/file-bug.md
 8e54eeb1d92aa26a379a841cdab39f796200e57e6e0993fa5c43d3b9e97eb4f0  .claude/commands/build-timer-note.md
 3bc9e45011090a4479820f41b74dfaf482c5b4ed01cc30ff11a2d033088e3a6b  .claude/guides/doc-style-reference.md
-f56063257dc3cd333706748da25d9a1f11e303a0ce55d4632771eb900c16b3a3  .claude/guides/bug-report-style.md
+a8ca6e2fda34a4c130f663be8ce6aaeb4a2cecd481f61ea691b2605749038afd  .claude/guides/bug-report-style.md
 240c6de1445513e6fb4724d78eba817c63482ce251e13f2ffbe33750cb51de95  .claude/scripts/link-doc-refs.py
 ef9cbce99349fd007f627061245fe92c454b90b45c61b57090a2b029199ab75a  .claude/scripts/reflow-md.py
 88a8001aa964f0fea58bbd78e9464fc604ccca2f9f8d9f9e2710f50b919aeebd  .claude/scripts/stamp-doc.py
@@ -22,6 +22,7 @@ a144276abb5f59f48453da268fac66924f2078b99621d7f9ea88353cb10e9f0a  .claude/script
 00f607170441cc4e815d5f57eb1a3915c89adcb4423487488e7b2dc3708f32fd  .claude/scripts/check-append-only.py
 37ba8ed91739a4655e80905b9ae2362e0a9772bdf48c0464642235bb69fcadcd  .claude/scripts/check-ledger-lint.py
 da10a81d0775284bb93a16a1fb26d8c3fb9a96b89cf22f5fb1c546628b8fb7fe  .claude/scripts/sweep-archive.py
+d5d107d995d0e31393e0d3456bf452911286dbec3e772e12958e4223456f8fbc  .claude/scripts/sweep-bugs.py
 6b7d943480126184629ffcdca6ecb6ab162b6d8ff96d4378ad2b4e1182c9296f  .claude/scripts/check-status-doc-updated.sh
 0791ece3e15911648f3e8db582e4f1ae3ab017d570c577ed04e3771d86f292ab  .claude/scripts/doc_root.py
 b485dfa0921abcc032fc04aec1e82bde4e8637ed86def76c104eea66bfb87d7e  .github/ISSUE_TEMPLATE/bug_report.yml
