@@ -204,6 +204,13 @@ terms:
     force:
       - Nick
 
+  # ---------------------------------------------------------- A&C Exchange --
+  # Added 2026-12-02 via /add-term.
+  - correct: "A&C Exchange"
+    heard:
+      - A and E exchange
+      - "A&E Exchange"  # heard in the 2026-11-04 API Meeting PM
+
 # ---------------------------------------------------------------------------
 # DELIBERATELY NOT INCLUDED — each of these was measured and left out. Recorded
 # so nobody "helpfully" adds them later without knowing why.
