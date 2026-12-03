@@ -1,6 +1,6 @@
 # Managed-file hashes written by sync-shared.sh — do not edit.
 # Drift = a file here no longer matches its recorded hash.
-# Last synced: 2026-12-03 13:06 MST
+# Last synced: 2026-12-03 15:39 MST
 a8889159a8ef27fd0547b35d85b77fa58fc1301e1dd69fe7841c32e766046503  .claude/skills/wrap-up/guides/WRAP_UP_GUIDE.md
 cf32777c6cd5177fa5a68d03f5a312e139acd28ae3ee7b739dee69f1925f1aa3  .claude/skills/wrap-up/SKILL.md
 ab6dafc437cf44a3879f84fb94eaa4b6ffc3fc758cd82bcec668942e92be5f09  .claude/skills/next-step/SKILL.md
@@ -22,7 +22,7 @@ a144276abb5f59f48453da268fac66924f2078b99621d7f9ea88353cb10e9f0a  .claude/script
 00f607170441cc4e815d5f57eb1a3915c89adcb4423487488e7b2dc3708f32fd  .claude/scripts/check-append-only.py
 37ba8ed91739a4655e80905b9ae2362e0a9772bdf48c0464642235bb69fcadcd  .claude/scripts/check-ledger-lint.py
 da10a81d0775284bb93a16a1fb26d8c3fb9a96b89cf22f5fb1c546628b8fb7fe  .claude/scripts/sweep-archive.py
-d5d107d995d0e31393e0d3456bf452911286dbec3e772e12958e4223456f8fbc  .claude/scripts/sweep-bugs.py
+342e20d14dd5974171188595e2404824cbbf14a9025fc8989b5c3ed7f9a64c29  .claude/scripts/sweep-bugs.py
 6b7d943480126184629ffcdca6ecb6ab162b6d8ff96d4378ad2b4e1182c9296f  .claude/scripts/check-status-doc-updated.sh
 0791ece3e15911648f3e8db582e4f1ae3ab017d570c577ed04e3771d86f292ab  .claude/scripts/doc_root.py
 b485dfa0921abcc032fc04aec1e82bde4e8637ed86def76c104eea66bfb87d7e  .github/ISSUE_TEMPLATE/bug_report.yml

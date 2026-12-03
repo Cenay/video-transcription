@@ -29,12 +29,18 @@ bold markers, begins with `Fixed` or `Closed` (any case). Every other status
 stays: Open, Suspected, Won't fix, Parked ... Each eligible entry is printed with
 the first words of its status, so a reader can see what was matched.
 
-🟡 PROPOSED by an AI session, not ruled (fran-dash Session Desk Q15, open):
 "Closed" is matched because the ledgers write a finished bug both ways ("✅
 Closed 2026-10-10 — fixed by 2ea3cf9"). It also matches entries closed WITHOUT a
-fix ("Closed — not a bug", "not reproducing", the two /file-bug dry runs).
-Whether those leave too is Q15 (a). And whether an entry marked done that names
-NO GitHub issue may leave on its status alone is Q15 (b); today it stays.
+fix ("Closed — not a bug", "not reproducing", the two /file-bug dry runs). Those
+leave too: Cenay, 2026-12-03, "archive any that are complete" (fran-dash
+Session Desk Q15 (a); the session read a closed-without-fix bug as complete).
+
+An entry marked done that names NO GitHub issue stays by default, because the
+rule cannot be checked for it. `--include-no-issue` moves those too, on their
+status alone. Added 2026-12-03 when Cenay ruled, for fran-dash's ten pre-GitHub
+entries: "move the 10 no-issue entries to the archive too" (Q15 (b)). It is a
+per-run choice, never the default: an entry that simply forgot its issue link
+would otherwise leave unchecked.
 
 WHAT COUNTS AS "ITS ISSUE IS CLOSED"
 ------------------------------------
@@ -100,7 +106,7 @@ LINK_BLOCK_START = "<!-- link-doc-refs:start -->"
 
 ARCHIVE_HEADER = """# Bug Report — Archive (finished bugs)
 
-Entries moved here from `../BUG-REPORT.md` by `sweep-bugs.py` once both were true: the entry was marked Fixed, and its GitHub issue was closed. Ruled 2026-12-03 by Cenay (fran-dash Session Desk Q14). Each entry is moved **word for word**, newest first by its ID. **Nothing here is edited after the move.** The GitHub issue stays the record of the discussion.
+Entries moved here from `../BUG-REPORT.md` by `sweep-bugs.py` once both were true: the entry was marked Fixed (or Closed), and its GitHub issue was closed. Ruled 2026-12-03 by Cenay (fran-dash Session Desk Q14). An entry with no GitHub issue at all moves only when a run passes `--include-no-issue`, on its status alone. Each entry is moved **word for word**, newest first by its ID. **Nothing here is edited after the move.** The GitHub issue stays the record of the discussion.
 
 ---
 """
@@ -336,7 +342,13 @@ def cmd_sweep(args):
     for e, repo in still_open:
         print(f"  STAY  {e.id}  marked done, but {repo}#{e.issue[1]} is still OPEN")
     for e in no_issue:
-        print(f"  STAY  {e.id}  marked done, but names no GitHub issue, so the rule can't be met")
+        if args.include_no_issue:
+            print(f"  MOVE  {e.id}  (no GitHub issue; --include-no-issue)  status: {e.status[:60]}")
+        else:
+            print(f"  STAY  {e.id}  marked done, but names no GitHub issue, so the rule can't be met"
+                  " (--include-no-issue moves it)")
+    if args.include_no_issue:
+        moved += [(e, None) for e in no_issue]
 
     if not moved:
         print("nothing to move.")
@@ -389,6 +401,8 @@ def main():
     s.add_argument("--dry-run", action="store_true", help="report what would move; write nothing")
     s.add_argument("--closed-issues", help="JSON {repo: [closed numbers]} instead of asking gh")
     s.add_argument("--repo", help="OWNER/NAME for bare #N issue references (default: gh repo view)")
+    s.add_argument("--include-no-issue", action="store_true",
+                   help="also move entries marked Fixed/Closed that name no GitHub issue (on status alone)")
     c = sub.add_parser("check", help="verify the archive's order and that no ID is in both files")
     c.add_argument("--ledger", default=LEDGER)
     c.add_argument("--archive", default=ARCHIVE)
