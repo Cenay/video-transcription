@@ -1,11 +1,14 @@
 ---
 name: file-bug
-description: File a bug as a native GitHub Issue via `gh` in the Bug Report Style Guide format — Confirmed or Suspected lane — and mirror it into docs/BUG-REPORT.md while both flows run in parallel.
+description: File a bug as a native GitHub Issue via `gh` in the Bug Report Style Guide format — Confirmed or Suspected lane. GitHub Issues only; it never writes docs/BUG-REPORT.md.
 ---
 
-You are filing a bug. It goes to **two places** during the pilot: a native GitHub
-Issue (the future system of record) and `docs/BUG-REPORT.md` (the legacy ledger, kept
-until the Issue flow is proven). Follow the **Bug Report Style Guide** exactly:
+You are filing a bug. It goes to **one place: a native GitHub Issue**, the system of
+record. ⛔ **Never write it into `docs/BUG-REPORT.md`** — the Markdown bug ledger takes no
+new bugs (ruled 2026-12-03 by Cenay, decision DEC-085 in the claude-personal-toolkit ledger: *"it should ONLY go to GitHub repo
+issues from now on, all repos that use a bug ledger"*). Repos that still have a ledger keep
+it frozen while `sweep-bugs.py` moves its finished entries out. Follow the **Bug Report
+Style Guide** exactly:
 `.claude/guides/bug-report-style.md` — read it if unsure. Its core rule governs
 everything here:
 
@@ -20,9 +23,8 @@ to gather evidence first, and never interrogate.
 
 ## Step 0 — Which lane: Confirmed or Suspected?
 
-Decide this first; it changes the labels and the wording of everything below. It mirrors
-the `BUG-` / `SUSP-` split in the Markdown ledger and the "Confirmed or Suspected"
-dropdown in `.github/ISSUE_TEMPLATE/bug_report.yml`.
+Decide this first; it changes the labels and the wording of everything below. It matches
+the "Confirmed or Suspected" dropdown in `.github/ISSUE_TEMPLATE/bug_report.yml`.
 
 | Lane | When | Labels |
 |------|------|--------|
@@ -81,8 +83,6 @@ surface, when-found from `date`. Ask only about what you truly cannot deduce.
 **By default the Issue goes to the repo you are standing in**, resolved by `gh` from the git remote. That is right for the common case and nothing changes if you ignore this section.
 
 **Pass `--repo owner/name` when the bug is in a different repo than your working directory.** This is the normal case for an **IMPACT** finding from `/pr-reconcile` — the PR is in one repo and the defect is in the sibling — and it is just as useful when you spot a bug in the other app while working in this one.
-
-⛔ **The mirror must follow the flag.** Step 3 writes `docs/BUG-REPORT.md`; with `--repo` pointing elsewhere the Issue and the ledger entry would land in **different repos**. Both go to the target: the Issue via `--repo`, the ledger entry into that repo's checkout. Resolve the checkout from `.claude/ledger-siblings`, and ⛔ **if the target repo is not checked out, say so and stop** — never file half of a pair.
 
 Verify `gh` is authenticated (`gh auth status`) and you are in the repo (or have resolved `--repo`). Build the body
 as a HEREDOC in the **exact style-guide shape** (blockquote of key facts, then the prose
@@ -150,32 +150,6 @@ Notes:
   `.github/ISSUE_TEMPLATE/bug_report.yml` form is the equivalent path for the web UI /
   teammates who don't use Claude Code.
 
-## Step 3: Mirror into docs/BUG-REPORT.md  (LAYERED — remove once proven)
+## Step 3: Report back
 
-<!-- TODO(bug-workflow): DELETE this Step 3 once GitHub Issues are the proven system of
-     record. At that point BUG-REPORT.md is retired (see docs/bug-workflow-rollout.md,
-     "Retiring the Markdown ledger"). Until then, keep the ledger true so nothing is lost
-     if we roll back. -->
-
-Add the same bug to `docs/BUG-REPORT.md` following the style guide: **newest at the top**,
-immediately under the intro — never append to the bottom, and never delete an entry by hand.
-A finished entry leaves the ledger only through `sweep-bugs.py`, once it is marked Fixed and
-its GitHub issue is closed: it moves word for word to `docs/history/BUG-REPORT-archive.md`
-(toolkit DEC-084, 2026-12-03). **So before picking the day's next `NNN`, grep both files** —
-`docs/BUG-REPORT.md` and `docs/history/BUG-REPORT-archive.md` — because an ID in the archive is
-taken too, and it is no longer in the ledger to be seen. Use the ledger's own ID here — `BUG-YYYY-MM-DD-NNN` for the Confirmed lane,
-`SUSP-YYYY-MM-DD-NNN` in the Suspected section for the Suspected lane (the ledger keeps
-its own IDs and its own two-lane split, matching `/bug`). Add a pointer to the GitHub
-issue:
-
-```md
-> **GitHub issue:** #<n>  (native issue is becoming the system of record)
-```
-
-If the repo has no `docs/BUG-REPORT.md` yet, create it from the header used by other TRFA
-repos (intro blockquote citing `.claude/guides/bug-report-style.md`).
-
-## Step 4: Report back
-
-Show: the issue number + URL, the lane, the labels applied, and confirm the ledger entry
-was added (with its `BUG-` / `SUSP-` ID). One or two lines.
+Show: the issue number + URL, the lane, and the labels applied. One or two lines.

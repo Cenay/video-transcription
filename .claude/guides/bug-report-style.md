@@ -1,13 +1,16 @@
 # Bug Report Style Guide
 
-_Last updated 2026-12-03 12:59 MST by an AI session · transcript: `eb2d590c-e6ee-4e23-a361-c4b1af6ce343` — Status: a fixed bug moves to docs/history/BUG-REPORT-archive.md once its GitHub issue is closed (DEC-084); IDs: check the archive before choosing the next counter_
+_Last updated 2026-12-03 18:18 MST by an AI session · transcript: `198cb194-0ccb-4e74-a823-93c80c54e052` — new bugs are GitHub Issues only; the ledger sections describe frozen ledgers that empty via sweep-bugs.py (DEC-085)._
 
 <details>
-<summary>📜 <strong>Stamp history</strong> — the 1 previous update (older ones: <code>../docs/history/bug-report-style-stamp-history.md</code>)</summary>
+<summary>📜 <strong>Stamp history</strong> — the 2 previous updates (older ones: <code>../docs/history/bug-report-style-stamp-history.md</code>)</summary>
 
+- _Prior: 2026-12-03 12:59 MST by an AI session · transcript: `eb2d590c-e6ee-4e23-a361-c4b1af6ce343` — Status: a fixed bug moves to docs/history/BUG-REPORT-archive.md once its GitHub issue is closed (DEC-084); IDs: check the archive before choosing the next counter_
 - _Prior: 2026-07-17 12:09 MST by an AI session · transcript: `4088ac65-e4b4-4ce7-a94b-8bae61562311`_
 
 </details>
+
+⛔ **New bugs are filed only as GitHub Issues, with `/file-bug`** (ruled 2026-12-03 by Cenay, decision DEC-085 in the claude-personal-toolkit ledger). The issue body uses the fields and honesty rules below. A repo's Markdown ledger takes no new entries: where one still exists it is frozen, and its finished entries move to `docs/history/BUG-REPORT-archive.md` via `sweep-bugs.py` until it is empty. The ledger sections below describe those remaining entries.
 
 This guide defines the format for entries in a project's bug ledger (by default `docs/BUG-REPORT.md`, or `.cloaked/docs/BUG-REPORT.md` where the project uses the `.cloaked/` convention). Every bug logged by an AI session — or by a human — uses this shape, so that any developer can find, verify, and act on a reported issue without talking to whoever filed it.
 
@@ -219,4 +222,4 @@ The template below is the checklist of what that stub should answer:
 - **Per-module docs:** _(where narrative module/class docs live, if any — else "none")_
 - **Default timezone:** _(the zone the team usually works in, e.g. `MST`, `PKT`)_
 - **Primary language(s):** _(swap the `<language>` fence tag in the templates accordingly)_
-- **GitHub Issues:** _(if this repo files bugs as native Issues, name the Issue Form and say whether the Markdown ledger is still mirrored — see the toolkit's `docs/bug-workflow-rollout.md`)_
+- **GitHub Issues:** _(name the Issue Form; bugs are filed only as native Issues, and any Markdown ledger here is frozen — see the toolkit's `docs/bug-workflow-rollout.md`)_

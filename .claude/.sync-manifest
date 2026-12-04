@@ -1,17 +1,16 @@
 # Managed-file hashes written by sync-shared.sh — do not edit.
 # Drift = a file here no longer matches its recorded hash.
-# Last synced: 2026-12-03 15:39 MST
+# Last synced: 2026-12-03 23:05 MST
 a8889159a8ef27fd0547b35d85b77fa58fc1301e1dd69fe7841c32e766046503  .claude/skills/wrap-up/guides/WRAP_UP_GUIDE.md
 cf32777c6cd5177fa5a68d03f5a312e139acd28ae3ee7b739dee69f1925f1aa3  .claude/skills/wrap-up/SKILL.md
 ab6dafc437cf44a3879f84fb94eaa4b6ffc3fc758cd82bcec668942e92be5f09  .claude/skills/next-step/SKILL.md
-e24e8697c0b001162e2cbbea7496dcdcf89b79c890420d917610936d158df2d2  .claude/commands/init-project.md
+a1aab971a4d46433abd46e32436424e4b089df09c9d5114d3b88586c1d15773b  .claude/commands/init-project.md
 b9f86b1702ba300f64f9c546d8e9bfa90c6a2dbe5a91ada983f07ce14a6cda09  .claude/commands/resume.md
 68ece132529b52623aa91adf4808db5f55a647a99df94a8ed55828cb31fe04d6  .claude/commands/commit-push.md
-aa60697667b136505d1907f759a67e56fa20f4b29a0994decc4ee25e76d85cb6  .claude/commands/bug.md
-90f2059a786faabe80f8fc06d4811809dbc6cf552ca83611314e80c350fa4b4c  .claude/commands/file-bug.md
+1f49f66e3c2593af942b8619c3c7d43c13a4fe2b71e707d9836c53ea3e23f831  .claude/commands/file-bug.md
 8e54eeb1d92aa26a379a841cdab39f796200e57e6e0993fa5c43d3b9e97eb4f0  .claude/commands/build-timer-note.md
 3bc9e45011090a4479820f41b74dfaf482c5b4ed01cc30ff11a2d033088e3a6b  .claude/guides/doc-style-reference.md
-a8ca6e2fda34a4c130f663be8ce6aaeb4a2cecd481f61ea691b2605749038afd  .claude/guides/bug-report-style.md
+c5a04c00114ae8727efdeccaf8339eb3aaf1494a695445eb1850a8802dd42f05  .claude/guides/bug-report-style.md
 240c6de1445513e6fb4724d78eba817c63482ce251e13f2ffbe33750cb51de95  .claude/scripts/link-doc-refs.py
 ef9cbce99349fd007f627061245fe92c454b90b45c61b57090a2b029199ab75a  .claude/scripts/reflow-md.py
 88a8001aa964f0fea58bbd78e9464fc604ccca2f9f8d9f9e2710f50b919aeebd  .claude/scripts/stamp-doc.py
@@ -26,4 +25,4 @@ da10a81d0775284bb93a16a1fb26d8c3fb9a96b89cf22f5fb1c546628b8fb7fe  .claude/script
 6b7d943480126184629ffcdca6ecb6ab162b6d8ff96d4378ad2b4e1182c9296f  .claude/scripts/check-status-doc-updated.sh
 0791ece3e15911648f3e8db582e4f1ae3ab017d570c577ed04e3771d86f292ab  .claude/scripts/doc_root.py
 b485dfa0921abcc032fc04aec1e82bde4e8637ed86def76c104eea66bfb87d7e  .github/ISSUE_TEMPLATE/bug_report.yml
-4b5a0f7a5fbd0182f52030e9589a385533c906d0948c268be76efa433807923b  .github/ISSUE_TEMPLATE/config.yml
+f6af60c0a80459e1fae1710e7558e6bb9a78640a299e1a757e6eef214fe19b92  .github/ISSUE_TEMPLATE/config.yml

@@ -3,7 +3,7 @@
 These `.claude/skills/`, `.claude/commands/`, `.claude/guides/`, `.claude/scripts/`
 and `.github/ISSUE_TEMPLATE/` entries are **managed copies** synced from Cenay's
 `claude-personal-toolkit`, which owns the originals. They travel with this repo so every
-developer gets the same `/wrap-up`, `/init-project`, `/resume`, `/next-step`, `/bug`,
+developer gets the same `/wrap-up`, `/init-project`, `/resume`, `/next-step`,
 `/file-bug` and `/build-timer-note` behaviour — including the doc timestamp standard
 (`YYYY-MM-DD HH:MM TZ`), the shared doc-style / bug-report guides, and the bug-report
 Issue Form.
@@ -18,5 +18,5 @@ and record decisions in your PR body instead — they are harvested from there.
 detects it, refuses to overwrite it, and asks for it to be back-ported. That protects the
 work, but it also stalls the sync — so make the change in the toolkit in the first place.
 
-Managed items: skills = wrap-up next-step; commands = init-project resume commit-push bug file-bug build-timer-note; guides = doc-style-reference.md bug-report-style.md; scripts = link-doc-refs.py reflow-md.py stamp-doc.py ledger_contract.py write-entry.py ledger-lint.py timer-commits.py check-append-only.py check-ledger-lint.py sweep-archive.py sweep-bugs.py check-status-doc-updated.sh doc_root.py; github = bug_report.yml config.yml.
-Last synced: 2026-12-03 15:39 MST
+Managed items: skills = wrap-up next-step; commands = init-project resume commit-push file-bug build-timer-note; guides = doc-style-reference.md bug-report-style.md; scripts = link-doc-refs.py reflow-md.py stamp-doc.py ledger_contract.py write-entry.py ledger-lint.py timer-commits.py check-append-only.py check-ledger-lint.py sweep-archive.py sweep-bugs.py check-status-doc-updated.sh doc_root.py; github = bug_report.yml config.yml.
+Last synced: 2026-12-03 23:05 MST

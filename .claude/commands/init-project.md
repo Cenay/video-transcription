@@ -435,7 +435,7 @@ Remind the user of these companion commands:
 - `/resume` — Pick up where you left off next session
 - `/commit-push` — Commit and push the current branch
 - `/wrap-up` — Same, with the diff summarized back to you first
-- `/bug` or `/file-bug` — File a defect into the ledger, or as a GitHub Issue
+- `/file-bug` — File a defect as a GitHub Issue (the only bug path; no Markdown ledger)
 
 > Some toolkit commands (`/checkpoint`, `/audit-claude-md`, `/cross-search`) are not
 > distributed to project repos — don't offer them unless they resolve in this session.

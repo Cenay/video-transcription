@@ -22,4 +22,4 @@ contact_links:
     about: The format this bug form enforces — read it if a field is unclear.
   - name: Legacy Markdown bug ledger (being retired)
     url: https://github.com/Cenay/video-transcription/blob/main/docs/BUG-REPORT.md
-    about: The old in-repo ledger. Still mirrored during the pilot; will be retired once Issues are proven.
+    about: The old in-repo ledger. Takes no new bugs since 2026-12-03; older entries stay until they are finished and archived.
