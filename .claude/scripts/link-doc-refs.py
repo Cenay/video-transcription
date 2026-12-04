@@ -269,7 +269,7 @@ def collect_refs(text):
     return out
 
 
-def rewrite_doc(abspath, docs_dir, id_map, dry, self_relpath=None):
+def rewrite_doc(abspath, docs_dir, id_map, dry, self_relpath=None, keep_dead=False):
     """Bracket resolvable IDs and regenerate the definition block.
 
     `self_relpath` is this doc's own relpath when it is ALSO a link target (i.e.
@@ -436,18 +436,40 @@ def rewrite_doc(abspath, docs_dir, id_map, dry, self_relpath=None):
         if rid in id_map:
             used[label] = id_map[rid]
 
+    # 3b. ⛔ IN A HISTORY FILE, NO DEFINITION IS EVER DROPPED (keep_dead).
+    # Ruled by Cenay 2026-12-03 (toolkit Session Desk Q25), for every file under
+    # <docs>/history/: those files are append-only ([DEC-052]) and a pre-commit
+    # guard blocks any line leaving them. fran-dash's bug archive had 7 definitions
+    # nothing cited (a sweep had carried them in); this tool dropped them as dead
+    # and the guard refused the commit. So here a definition that still resolves
+    # is kept and re-pathed like any other, and one that no longer resolves is
+    # kept exactly as written.
+    verbatim = []
+    if keep_dead and had_block:
+        have = {label.lower() for label in used}
+        for line in BLOCK_RE.search(before).group(0).split("\n"):
+            m = MANAGED_DEF_RE.match(line)
+            if not m or m.group(1).lower() in have:
+                continue
+            have.add(m.group(1).lower())
+            if m.group(1).upper() in id_map:
+                used[m.group(1)] = id_map[m.group(1).upper()]
+            else:
+                verbatim.append((m.group(1), line.rstrip()))
+
     # 4. Append the regenerated definition block (deduped by lowercased label).
-    if used:
+    if used or verbatim:
         seen = {}
         for label, (relpath, slug) in used.items():
             key = label.lower()
             if key in seen:
                 continue
             seen[key] = (label, relpath, slug)
-        defs = []
-        for label, relpath, slug in sorted(seen.values(), key=lambda x: x[0].lower()):
-            href = rel_href(abspath, docs_dir, relpath, slug)
-            defs.append(f"[{label}]: {href}")
+        rows = []
+        for label, relpath, slug in seen.values():
+            rows.append((label.lower(), f"[{label}]: {rel_href(abspath, docs_dir, relpath, slug)}"))
+        rows += [(label.lower(), line) for label, line in verbatim]
+        defs = [line for _, line in sorted(rows)]
         block = "\n" + BLOCK_START + "\n" + "\n".join(defs) + "\n" + BLOCK_END + "\n"
         text = text.rstrip("\n") + "\n" + block
 
@@ -478,7 +500,7 @@ def rewrite_doc(abspath, docs_dir, id_map, dry, self_relpath=None):
     if old:
         for m in MANAGED_DEF_RE.finditer(old.group(0)):
             old_labels.setdefault(m.group(1).lower(), m.group(1))
-    new_keys = {label.lower() for label in used}
+    new_keys = {label.lower() for label in used} | {label.lower() for label, _ in verbatim}
     cited = {rid for _, rid in refs}
     dropped = [old_labels[k] for k in sorted(old_labels) if k not in new_keys]
     lost = [lb for lb in dropped if lb.upper() in cited]
@@ -690,7 +712,8 @@ def main():
             continue
         # Self-link mode for the ledger: suppresses links from an entry to itself.
         self_rel = relpaths[doc] if relpaths[doc] == LEDGER else None
-        changed, n = rewrite_doc(doc, docs_dir, id_map, dry, self_relpath=self_rel)
+        changed, n = rewrite_doc(doc, docs_dir, id_map, dry, self_relpath=self_rel,
+                                 keep_dead=relpaths[doc].split("/")[0] == "history")
         if n == -1:
             refused.append(os.path.relpath(doc, docs_dir))
         elif changed:

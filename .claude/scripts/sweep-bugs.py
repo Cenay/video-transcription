@@ -102,7 +102,13 @@ DONE_RE = re.compile(r"^(?:✅\s*)?(?:\*\*)?\s*(fixed|closed)\b", re.IGNORECASE)
 ISSUE_LINE_RE = re.compile(r"^> \*\*GitHub issue:\*\*\s*(.*)$")
 ISSUE_LINK_RE = re.compile(r"\[#(\d+)\]\(https://github\.com/([^/\s]+/[^/\s]+)/issues/\d+\)")
 ISSUE_BARE_RE = re.compile(r"^#(\d+)\b")
-LINK_BLOCK_START = "<!-- link-doc-refs:start -->"
+# ⛔ A PREFIX, never the full line. link-doc-refs.py writes
+# `<!-- link-doc-refs:start (auto-generated — edit the IDs in prose, not this block) -->`;
+# matching the short form exactly missed it, so the last entry swallowed the whole
+# link block and the sweep carried it into the archive (fran-dash b3fce2e, 34
+# definitions). Ruled by Cenay 2026-12-03, toolkit Session Desk Q25.
+LINK_BLOCK_START = "<!-- link-doc-refs:start"
+MANAGED_BLOCK_RE = re.compile(r"^<!-- (?:link-doc-refs|dec-index):")
 
 ARCHIVE_HEADER = """# Bug Report — Archive (finished bugs)
 
@@ -355,6 +361,12 @@ def cmd_sweep(args):
         return 0
 
     moved_entries = [e for e, _ in moved]
+    # A managed block inside an entry means the block's markers changed again and
+    # split_entries no longer sees them. Stop loudly rather than move it.
+    for e in moved_entries:
+        if any(MANAGED_BLOCK_RE.match(l) for l in e.lines):
+            raise SystemExit(f"error: {e.id} contains a generated block (link-doc-refs or dec-index). "
+                             "The sweep would carry it into the archive -- refusing to write.")
     new_ledger = build_ledger(lines, moved_entries)
     new_archive = build_archive(old_archive, moved_entries)
     header = ARCHIVE_HEADER.splitlines(keepends=True) if not old_archive else []

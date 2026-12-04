@@ -19,7 +19,8 @@ prepend-then-fold-then-roll:
 
     </details>
 
-Everything older moves verbatim, newest-first, to history/<DOC>-stamp-history.md.
+Everything older moves verbatim, newest-first, to <docs-root>/history/<DOC>-stamp-history.md
+(a nested doc mirrors its folder there: docs/history/plans/forms/README-stamp-history.md).
 Nothing is ever trimmed or deleted -- the chain is the only way back to the
 session that produced a change.
 
@@ -203,6 +204,18 @@ def parse_doc(text):
 # ★ The rule now comes from doc_root.py, which exists to be THE single source of
 # "where do a repo's docs live" — docs/ under /mnt/k/Code, .cloaked/docs/ under
 # /mnt/k/_Sites. Deriving it independently here is what produced the split.
+#
+# ⛔ A NESTED DOC'S HISTORY MIRRORS ITS FOLDER — ruled by Cenay 2026-12-03
+# (toolkit Session Desk Q22, Q27 option A). The file used to be named from the
+# doc's base name alone, so every README.md or SKILL.md in any folder shared ONE
+# history file: fran-dash's docs/history/README-stamp-history.md held 12 stamps
+# from four different READMEs before anyone noticed. Now:
+#   - a doc at the repo root, directly in the docs root, or directly in
+#     <docs-root>/history/ keeps the flat name (no existing top-level file moves);
+#   - any other doc mirrors its folder, measured from the docs root when it is
+#     inside it and from the repo root otherwise:
+#       docs/infrastructure/README.md   -> docs/history/infrastructure/README-stamp-history.md
+#       plans/forms/README.md           -> docs/history/plans/forms/README-stamp-history.md
 def history_path(doc):
     """The stamp-history file for `doc`, always under <docs-root>/history/."""
     doc = Path(doc).resolve()
@@ -219,8 +232,46 @@ def history_path(doc):
         except Exception:
             droot = repo / "docs"
         if droot and droot.is_dir():
-            return droot / "history" / f"{doc.stem}-stamp-history.md"
+            droot = droot.resolve()
+            hist = droot / "history"
+            name = f"{doc.stem}-stamp-history.md"
+            if doc.parent in (repo, droot, hist):
+                return hist / name
+            try:
+                rel = doc.parent.relative_to(droot)
+            except ValueError:
+                rel = doc.parent.relative_to(repo)
+            return hist / rel / name
     return doc.parent / "history" / f"{doc.stem}-stamp-history.md"
+
+
+def _header_pointer(hist, doc):
+    """The doc as the history file's header should name it: relative to the
+    history file, so the pointer leads somewhere from any depth."""
+    try:
+        return os.path.relpath(Path(doc).resolve(), Path(hist).resolve().parent)
+    except Exception:
+        return f"../{Path(doc).name}"
+
+
+HEADER_PTR_RE = re.compile(r"^_Rolled out of `([^`]+)`'s header")
+
+
+def check_history_owner(existing, hist, doc):
+    """Refuse to write one doc's stamps into a history file whose header names a
+    DIFFERENT doc that exists. Under Q27 option A a repo-root `guides/x.md` and a
+    `docs/guides/x.md` would both map to history/guides/; merging their histories
+    is the defect this layout exists to end, so it stops instead of guessing.
+    A pointer that leads nowhere (the old flat headers' `../X.md`) is not a claim."""
+    if not existing:
+        return None
+    for line in existing.split("\n")[:6]:
+        m = HEADER_PTR_RE.match(line)
+        if m:
+            named = (Path(hist).resolve().parent / m.group(1)).resolve()
+            if named.is_file() and named != Path(doc).resolve():
+                return named
+    return None
 
 
 def _fold_rel(doc, hist):
@@ -250,11 +301,11 @@ def render_fold(priors, history_rel):
     ]
 
 
-def history_header(doc_name, stamp):
+def history_header(doc_name, stamp, pointer=None):
     return "\n".join([
         f"# {doc_name} — stamp history",
         "",
-        f"_Rolled out of `../{doc_name}`'s header{stamp}. **Verbatim, newest first "
+        f"_Rolled out of `{pointer or '../' + doc_name}`'s header{stamp}. **Verbatim, newest first "
         "— moved, never edited.** The parent file keeps the current stamp plus the "
         "most recent few; everything older lives here. This is the traceability "
         "chain (`Claude-Session` / `Claude-Transcript` pointers back to the session "
@@ -266,7 +317,7 @@ def history_header(doc_name, stamp):
     ])
 
 
-def merge_history(existing, rolled, doc_name):
+def merge_history(existing, rolled, doc_name, pointer=None):
     """Prepend rolled-down priors to the history file, newest-first.
 
     Insertion point is immediately after the `---` separator that follows the
@@ -299,7 +350,7 @@ def merge_history(existing, rolled, doc_name):
 
     block = "\n".join(f"- {p}" for p in rolled)
     if existing is None:
-        return history_header(doc_name, "") + block + "\n"
+        return history_header(doc_name, "", pointer) + block + "\n"
 
     lines = existing.split("\n")
     sep = next((i for i, l in enumerate(lines) if l.strip() == "---"), None)
@@ -419,6 +470,17 @@ def _git(args, cwd):
     return r.stdout if r.returncode == 0 else ""
 
 
+def _history_root(hist):
+    """The top `history/` folder above a (possibly nested) stamp-history file."""
+    top = Path(hist).resolve().parent
+    for p in [top, *top.parents]:
+        if (p / ".git").exists():
+            break                                   # never climb out of the repo
+        if p.name == "history":
+            top = p
+    return top
+
+
 def audit_history(doc: Path):
     """Every stamp git has ever seen for this doc must still be present.
 
@@ -441,14 +503,15 @@ def audit_history(doc: Path):
         except ValueError:
             return [], False, set()
 
-    ever = set()
+    doc_ever, hist_ever = set(), set()
     revs = _git(["log", "--format=%H", "--", rels[0]], root).split()
     if not revs:
         return [], False, set()
     for rev in revs:
-        for rel in rels:
+        for rel, bucket in ((rels[0], doc_ever), (rels[1], hist_ever)):
             for m in AUDIT_DATE_RE.finditer(_git(["show", f"{rev}:{rel}"], root)):
-                ever.add(m.group(1).strip())
+                bucket.add(m.group(1).strip())
+    ever = doc_ever | hist_ever
 
     now = set()
     for f in (doc, hist):
@@ -456,7 +519,19 @@ def audit_history(doc: Path):
             for m in AUDIT_DATE_RE.finditer(f.read_text(encoding="utf-8")):
                 now.add(m.group(1).strip())
 
-    lost = sorted(ever - now)
+    # ⛔ A stamp seen ONLY in a past version of the history file may belong to
+    # another doc: before the mirror tree (Q22, 2026-12-03) every same-named doc
+    # shared one history file, and the split (Q24) moved each doc's stamps to its
+    # own. Such a stamp is lost only if it is now in NO stamp-history file at all.
+    # Stamps the doc itself carried are audited exactly as before.
+    hist_only = hist_ever - doc_ever - now
+    if hist_only:
+        elsewhere = set()
+        for h in _history_root(hist).rglob("*-stamp-history.md"):
+            if h.resolve() != hist.resolve():
+                elsewhere |= stamp_dates(h.read_text(encoding="utf-8", errors="replace"))
+        hist_only -= elsewhere
+    lost = sorted((doc_ever - now) | hist_only)
     if not lost:
         return [], True, ever
     shown = ", ".join(lost[:6]) + (f" … and {len(lost) - 6} more" if len(lost) > 6 else "")
@@ -604,7 +679,7 @@ def restore_history(doc: Path, apply=False):
                     rows.append((d.group(1).strip(), "- " + t))
     else:
         hist.parent.mkdir(parents=True, exist_ok=True)
-        head = history_header(doc.name, "")
+        head = history_header(doc.name, "", _header_pointer(hist, doc))
     # ⛔ EVERY git-recovered stamp is a candidate, not only the missing ones.
     # A record already present in a TERSER wording must still be able to lose
     # to the richer version from git — otherwise dedupe cannot pick the fuller
@@ -843,10 +918,15 @@ def main():
 
     keep, roll = priors[: args.keep], priors[args.keep:]
 
-    hist_dir = history_path(args.doc).parent
-    hist_path = hist_dir / f"{args.doc.stem}-stamp-history.md"
+    hist_path = history_path(args.doc)
+    hist_dir = hist_path.parent
     existing_hist = hist_path.read_text(encoding="utf-8") if hist_path.is_file() else None
-    new_hist = merge_history(existing_hist, roll, args.doc.name)
+    other = check_history_owner(existing_hist, hist_path, args.doc)
+    if other is not None and roll:
+        sys.exit(f"error: {hist_path} already holds the stamp history of {other}, a different "
+                 f"document. Refusing to mix {args.doc}'s stamps into it. No files changed.")
+    new_hist = merge_history(existing_hist, roll, args.doc.name,
+                             _header_pointer(hist_path, args.doc))
 
     new_doc = "\n".join(pre + [current] + render_fold(keep, _fold_rel(args.doc, hist_path)) + post)
 
