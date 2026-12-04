@@ -1,6 +1,6 @@
 # Managed-file hashes written by sync-shared.sh — do not edit.
 # Drift = a file here no longer matches its recorded hash.
-# Last synced: 2026-12-03 23:45 MST
+# Last synced: 2026-12-03 23:58 MST
 a8889159a8ef27fd0547b35d85b77fa58fc1301e1dd69fe7841c32e766046503  .claude/skills/wrap-up/guides/WRAP_UP_GUIDE.md
 cf32777c6cd5177fa5a68d03f5a312e139acd28ae3ee7b739dee69f1925f1aa3  .claude/skills/wrap-up/SKILL.md
 ab6dafc437cf44a3879f84fb94eaa4b6ffc3fc758cd82bcec668942e92be5f09  .claude/skills/next-step/SKILL.md
@@ -10,7 +10,7 @@ b9f86b1702ba300f64f9c546d8e9bfa90c6a2dbe5a91ada983f07ce14a6cda09  .claude/comman
 1f49f66e3c2593af942b8619c3c7d43c13a4fe2b71e707d9836c53ea3e23f831  .claude/commands/file-bug.md
 8e54eeb1d92aa26a379a841cdab39f796200e57e6e0993fa5c43d3b9e97eb4f0  .claude/commands/build-timer-note.md
 3bc9e45011090a4479820f41b74dfaf482c5b4ed01cc30ff11a2d033088e3a6b  .claude/guides/doc-style-reference.md
-c5a04c00114ae8727efdeccaf8339eb3aaf1494a695445eb1850a8802dd42f05  .claude/guides/bug-report-style.md
+7b81657b181e95881f353da6736f91fb31009a426be98e788d826d3ae7c2b873  .claude/guides/bug-report-style.md
 6a54521e3b5f0b75bf1550305938a6c70a5a41b014ce8d6eb6b1a1bf95948d8c  .claude/scripts/link-doc-refs.py
 ef9cbce99349fd007f627061245fe92c454b90b45c61b57090a2b029199ab75a  .claude/scripts/reflow-md.py
 4ee63542539c4e0433eece9f961d7e8f17162ae90be66524ac40aeb839abf91e  .claude/scripts/stamp-doc.py

@@ -3,7 +3,7 @@
 _Last updated 2026-12-03 18:18 MST by an AI session · transcript: `198cb194-0ccb-4e74-a823-93c80c54e052` — new bugs are GitHub Issues only; the ledger sections describe frozen ledgers that empty via sweep-bugs.py (DEC-085)._
 
 <details>
-<summary>📜 <strong>Stamp history</strong> — the 2 previous updates (older ones: <code>../docs/history/bug-report-style-stamp-history.md</code>)</summary>
+<summary>📜 <strong>Stamp history</strong> — the 2 previous updates (older ones: <code>../docs/history/guides/bug-report-style-stamp-history.md</code>)</summary>
 
 - _Prior: 2026-12-03 12:59 MST by an AI session · transcript: `eb2d590c-e6ee-4e23-a361-c4b1af6ce343` — Status: a fixed bug moves to docs/history/BUG-REPORT-archive.md once its GitHub issue is closed (DEC-084); IDs: check the archive before choosing the next counter_
 - _Prior: 2026-07-17 12:09 MST by an AI session · transcript: `4088ac65-e4b4-4ce7-a94b-8bae61562311`_
